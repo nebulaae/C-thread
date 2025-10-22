@@ -99,3 +99,72 @@ int main() {
     
     return 0;
 }
+
+#include <stdio.h>
+#include <pthread.h>
+
+// Function for thread 1
+void* print_message1(void* arg) {
+    printf("Hello from Thread 1!\n");
+    return NULL;
+}
+
+// Function for thread 2
+void* print_message2(void* arg) {
+    printf("Hello from Thread 2!\n");
+    return NULL;
+}
+
+int main() {
+    pthread_t thread1, thread2;
+
+    // Create thread 1
+    if (pthread_create(&thread1, NULL, print_message1, NULL) != 0) {
+        perror("Failed to create thread 1");
+        return 1;
+    }
+
+    // Create thread 2
+    if (pthread_create(&thread2, NULL, print_message2, NULL) != 0) {
+        perror("Failed to create thread 2");
+        return 1;
+    }
+
+    // Wait for both threads to finish
+    pthread_join(thread1, NULL);
+    pthread_join(thread2, NULL);
+
+    // Now print the additional output
+
+    char id[] = "210721";
+    printf("\n");
+    for (int i = 0; id[i] != '\0'; i++) {
+        printf("%c", id[i]);
+        if (id[i+1] != '\0') {
+            printf(", ");
+        }
+    }
+
+    printf("\n\n");
+
+    for (char ch = 'H'; ch <= 'L'; ch++) {
+        printf("%c", ch);
+        if (ch != 'L') {
+            printf(", ");
+        }
+    }
+
+    printf("\n\n");
+
+    for (int i = 0; i < 5; i++) {
+        printf("Temurbek");
+        if (i != 4) {
+            printf(", ");
+        }
+    }
+
+    printf("\n");
+
+    return 0;
+}
+
